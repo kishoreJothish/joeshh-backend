@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Joeshh Fitness – Transform Your Body, Transform Your Life. Premium gym with personal training, weight loss programs, and elite membership plans.">
+  <title>Joeshh Fitness | Transform Your Body</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --red: #e02020;
+      --red-dark: #b01515;
+      --red-glow: rgba(224, 32, 32, 0.25);
+      --black: #0a0a0a;
+      --charcoal: #161616;
+      --charcoal2: #1f1f1f;
+      --charcoal3: #2a2a2a;
+      --white: #f5f5f5;
+      --muted: #888;
+      --border: rgba(255, 255, 255, 0.07);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-condensed: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.97);
+      box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-condensed);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: 0.3s;
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.98);
+      padding: 2rem 5%;
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 999;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-condensed);
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 8%;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(0, 0, 0, 0.85) 40%, rgba(0, 0, 0, 0.3) 100%),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--black) 0%, transparent 30%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-h1 span {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(245, 245, 245, 0.65);
+      max-width: 460px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--red-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: 1px solid rgba(245, 245, 245, 0.3);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      left: 8%;
+      right: 8%;
+      display: flex;
+      gap: 3rem;
+      z-index: 2;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .stat-item {
+      border-left: 2px solid var(--red);
+      padding-left: 1rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--white);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTION COMMONS ── */
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-tag {
+      font-family: var(--font-condensed);
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .section-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .section-h2 span {
+      color: var(--red);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--red);
+      padding: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .about-img-badge small {
+      display: block;
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+    }
+
+    .about-features {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      background: var(--charcoal2);
+      transition: border-color 0.3s;
+    }
+
+    .about-feat:hover {
+      border-color: var(--red);
+    }
+
+    .about-feat-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .about-feat-title {
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .about-feat-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--black);
+    }
+
+    .services-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--charcoal);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--red);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover::before {
+      width: 100%;
+    }
+
+    .service-card:hover {
+      background: var(--charcoal2);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+    }
+
+    .service-title {
+      font-family: var(--font-condensed);
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── MEMBERSHIP ── */
+    #membership {
+      background: var(--charcoal);
+    }
+
+    .plans-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plan-card {
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .plan-card.featured {
+      border-color: var(--red);
+      background: var(--charcoal3);
+      transform: translateY(-12px);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .plan-card.featured:hover {
+      transform: translateY(-16px);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -1px;
+      right: 2rem;
+      background: var(--red);
+      font-family: var(--font-condensed);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+    }
+
+    .plan-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 1.5rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-curr {
+      font-family: var(--font-condensed);
+      font-size: 1.2rem;
+      color: var(--red);
+    }
+
+    .price-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .price-period {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .plan-features li.active {
+      color: var(--white);
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .plan-features li.inactive::before {
+      content: '✕';
+      color: #444;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .plan-features li.inactive {
+      color: #444;
+    }
+
+    .plan-btn {
+      width: 100%;
+      padding: 14px;
+      font-family: var(--font-condensed);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .plan-btn.featured-btn {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .plan-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* ── TRAINERS ── */
+    #trainers {
+      background: var(--black);
+    }
+
+    .trainers-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .trainer-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .trainer-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter 0.4s, transform 0.5s;
+    }
+
+    .trainer-card:hover .trainer-img {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+    }
+
+    .trainer-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+
+    .trainer-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    .trainer-role {
+      font-family: var(--font-condensed);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .trainer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .trainer-socials a {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+      color: var(--white);
+    }
+
+    .trainer-socials a:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--charcoal);
+      background-image: radial-gradient(ellipse at 60% 50%, rgba(224, 32, 32, 0.06) 0%, transparent 70%);
+    }
+
+    .testimonials-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testi-card {
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(224, 32, 32, 0.4);
+    }
+
+    .testi-quote {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--red);
+      line-height: 0.5;
+      margin-bottom: 1rem;
+    }
+
+    .testi-text {
+      font-size: 0.95rem;
+      color: rgba(245, 245, 245, 0.75);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testi-person {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testi-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--red);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .testi-result {
+      font-size: 0.78rem;
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .stars {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      background: var(--black);
+      padding-bottom: 80px;
+    }
+
+    .gallery-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 4px;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gal-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s, filter 0.3s;
+      filter: brightness(0.8);
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(1);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--charcoal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-label {
+      font-family: var(--font-condensed);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    .map-placeholder {
+      margin-top: 2rem;
+      height: 220px;
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-condensed);
+      color: var(--muted);
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '📍';
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.15;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-family: var(--font-condensed);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      font-family: var(--font-condensed);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+
+    .form-submit:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 60px 8% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .social-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-condensed);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-bottom span {
+      color: var(--red);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      #contact {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+
+      .gal-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 70px 5%;
+      }
+
+      #hero {
+        padding: 0 5%;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-stats {
+        bottom: 30px;
+        left: 5%;
+        right: 5%;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+
+      .gal-item:nth-child(1) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card.featured {
+        transform: none;
+      }
+
+      .hero-h1 {
+        font-size: 3rem;
+      }
+    }
+
+    /* ── FORM SUCCESS MESSAGE ── */
+    .success-msg {
+      display: none;
+      background: rgba(224, 32, 32, 0.1);
+      border: 1px solid var(--red);
+      padding: 1rem;
+      text-align: center;
+      font-family: var(--font-condensed);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .success-msg.show {
+      display: block;
+    }
+
+    /* ── AUTH MODAL & DONGLES ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .auth-modal {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      width: 90%;
+      max-width: 450px;
+      padding: 3rem 2.5rem;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+    }
+
+    .modal-overlay.open .auth-modal {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--red);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.2s;
+    }
+
+    .auth-tab.active {
+      color: var(--white);
+    }
+
+    .auth-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--red);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .auth-form.hidden {
+      display: none;
+    }
+
+    .auth-error {
+      background: rgba(255, 68, 68, 0.1);
+      border: 1px solid #ff4444;
+      color: #ff4444;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: none;
+      margin-bottom: 1rem;
+    }
+
+    .auth-error.show {
+      display: block;
+    }
+
+    /* User Menu Dropdown */
+    .user-menu {
+      position: relative;
+    }
+    
+    .user-dropdown {
+      display: none;
+      flex-direction: column;
+      border-radius: 0;
+    }
+
+    .user-dropdown a:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--white);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="logo">JOE<span>SHH</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#membership">Plans</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    
+    <div class="nav-actions" style="display: flex; gap: 1rem; align-items: center;">
+      <button class="nav-cta" onclick="scrollToSection('membership')" id="joinNowBtn">Join Now</button>
+      <button class="btn-outline" id="authBtn" onclick="openAuthModal()" style="padding: 10px 22px; font-size: 0.85rem; height: auto;">Login</button>
+      <div class="user-menu" id="userMenu" style="display: none;">
+        <button class="nav-cta" onclick="toggleUserDropdown()" id="userMenuBtn" style="clip-path: none; border: 1px solid var(--red);">Profile</button>
+        <div class="user-dropdown" id="userDropdown" style="display: none; position: absolute; right: 0; top: calc(100% + 10px); background: var(--charcoal2); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); min-width: 200px; z-index: 1100;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-transform: none; word-break: break-all;" id="userDropdownEmail">user@example.com</div>
+          <a href="#" onclick="openProfileModal(event)" style="padding: 12px 16px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-family: var(--font-condensed); transition: background 0.2s, color 0.2s; display: block;">Edit Profile</a>
+          <a href="#" onclick="handleLogout(event)" style="padding: 12px 16px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-family: var(--font-condensed); border-top: 1px solid var(--border); transition: background 0.2s, color 0.2s; color: var(--red); display: block;">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#membership" onclick="closeMenu()">Plans</a>
+    <a href="#trainers" onclick="closeMenu()">Trainers</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <!-- Mobile Auth Links -->
+    <a href="#" id="mobileAuthBtn" onclick="openAuthModal(); closeMenu(); event.preventDefault();" style="color: var(--red);">Login</a>
+    <a href="#" id="mobileProfileBtn" onclick="openProfileModal(event); closeMenu();" style="display: none;">Edit Profile</a>
+    <a href="#" id="mobileLogoutBtn" onclick="handleLogout(event); closeMenu();" style="display: none; color: var(--red);">Logout</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Premium Fitness Club</div>
+      <h1 class="hero-h1">Transform<span>Your Body,</span>Your Life.</h1>
+      <p class="hero-sub">Elite training, world-class coaches, and a community that pushes you beyond your limits every
+        single day.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToSection('membership')">Join Now</button>
+        <button class="btn-outline" onclick="scrollToSection('contact')">Book Free Trial</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num" data-count="1200">0</div>
+        <div class="stat-label">Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="24">0</div>
+        <div class="stat-label">Expert Trainers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="15">0</div>
+        <div class="stat-label">Years Strong</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="98">0</div>
+        <div class="stat-label">% Success Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80"
+        alt="Gym training">
+      <div class="about-img-badge">15<small>Years</small></div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-h2">Built For <span>Champions</span></h2>
+      <p class="section-sub">Joeshh was founded with one belief — every person has an athlete inside. We built a space
+        where that athlete can emerge, push past limits, and achieve what they never thought possible.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🏋️</div>
+          <div>
+            <div class="about-feat-title">State-of-the-Art Equipment</div>
+            <div class="about-feat-desc">Over 200 premium machines and free weights from top brands worldwide.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🧠</div>
+          <div>
+            <div class="about-feat-title">Science-Backed Programs</div>
+            <div class="about-feat-desc">Every program is designed with sports science and nutrition in mind.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🔥</div>
+          <div>
+            <div class="about-feat-title">Community & Motivation</div>
+            <div class="about-feat-desc">Join 1,200+ members who hold each other accountable every day.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">⏰</div>
+          <div>
+            <div class="about-feat-title">Open 24 / 7</div>
+            <div class="about-feat-desc">Train on your schedule — we're always open, always ready.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="reveal">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-h2">Our <span>Services</span></h2>
+      <p class="section-sub">From one-on-one coaching to high-energy group classes — we have a program for every goal.
+      </p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">💪</div>
+        <div class="service-title">Personal Training</div>
+        <p class="service-desc">One-on-one sessions tailored to your unique goals, schedule, and fitness level with a
+          certified coach.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">⚖️</div>
+        <div class="service-title">Weight Loss Programs</div>
+        <p class="service-desc">Structured 8–12 week programs combining training and nutrition coaching for lasting fat
+          loss results.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">🏆</div>
+        <div class="service-title">Strength Training</div>
+        <p class="service-desc">Powerlifting, hypertrophy, and functional strength — we build you from the ground up.
+        </p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">❤️</div>
+        <div class="service-title">Cardio Fitness</div>
+        <p class="service-desc">HIIT, treadmill programs, cycling, and rowing to maximize cardiovascular performance and
+          endurance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon">👥</div>
+        <div class="service-title">Group Classes</div>
+        <p class="service-desc">40+ weekly classes — CrossFit, yoga, Zumba, spin, and more. Energy is contagious in a
+          group.</p>
+      </div>
+      <div class="service-card" style="background: var(--red);">
+        <div class="service-num" style="color: rgba(255,255,255,0.1);">✦</div>
+        <div class="service-icon">🎯</div>
+        <div class="service-title" style="color: #fff;">Ready to Start?</div>
+        <p class="service-desc" style="color: rgba(255,255,255,0.75);">Book a free consultation and let us build a plan
+          around your goals.</p>
+        <button class="btn-outline" style="margin-top: 1.5rem; font-size: 0.85rem; border-color: rgba(255,255,255,0.5);"
+          onclick="scrollToSection('contact')">Book Free Trial</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section id="membership">
+    <div class="reveal">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-h2">Membership <span>Plans</span></h2>
+      <p class="section-sub">No hidden fees. No contracts. Just results.</p>
+    </div>
+    <div class="plans-grid reveal">
+      <div class="plan-card">
+        <div class="plan-name">Basic</div>
+        <p style="font-size: 0.85rem; color: var(--muted);">Perfect for beginners building consistency.</p>
+        <div class="plan-price">
+          <span class="price-curr">₹</span>
+          <span class="price-num">999</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="plan-features">
+          <li class="active">Full gym access</li>
+          <li class="active">Locker room</li>
+          <li class="active">2 group classes/month</li>
+          <li class="inactive">Personal training</li>
+          <li class="inactive">Nutrition coaching</li>
+          <li class="inactive">Guest passes</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToSection('contact')">Get Started</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Premium</div>
+        <p style="font-size: 0.85rem; color: var(--muted);">For serious athletes ready to level up.</p>
+        <div class="plan-price">
+          <span class="price-curr">₹</span>
+          <span class="price-num">2499</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="plan-features">
+          <li class="active">Full gym access</li>
+          <li class="active">Locker room + towel</li>
+          <li class="active">Unlimited group classes</li>
+          <li class="active">4 PT sessions/month</li>
+          <li class="active">Nutrition coaching</li>
+          <li class="inactive">Guest passes</li>
+        </ul>
+        <button class="plan-btn featured-btn" onclick="scrollToSection('contact')">Get Started</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Elite</div>
+        <p style="font-size: 0.85rem; color: var(--muted);">The complete Joeshh experience, unlimited.</p>
+        <div class="plan-price">
+          <span class="price-curr">₹</span>
+          <span class="price-num">4999</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <ul class="plan-features">
+          <li class="active">Full gym access 24/7</li>
+          <li class="active">Premium locker + spa</li>
+          <li class="active">Unlimited group classes</li>
+          <li class="active">Unlimited PT sessions</li>
+          <li class="active">Nutrition & meal plan</li>
+          <li class="active">3 guest passes/month</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToSection('contact')">Get Started</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS -->
+  <section id="trainers">
+    <div class="reveal">
+      <div class="section-tag">Meet the Team</div>
+      <h2 class="section-h2">Expert <span>Trainers</span></h2>
+      <p class="section-sub">Certified, passionate, and relentlessly dedicated to helping you reach your peak.</p>
+    </div>
+    <div class="trainers-grid reveal">
+      <div class="trainer-card">
+        <img class="trainer-img" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=500&q=80"
+          alt="Trainer Marcus">
+        <div class="trainer-overlay">
+          <div class="trainer-role">Strength & Conditioning</div>
+          <div class="trainer-name">Marcus J.</div>
+          <div class="trainer-socials">
+            <a href="#">in</a><a href="#">ig</a><a href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-img" src="https://images.unsplash.com/photo-1609899537878-48a6f0ab0a8b?w=500&q=80"
+          alt="Trainer Priya">
+        <div class="trainer-overlay">
+          <div class="trainer-role">Weight Loss & Cardio</div>
+          <div class="trainer-name">Priya S.</div>
+          <div class="trainer-socials">
+            <a href="#">in</a><a href="#">ig</a><a href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80"
+          alt="Trainer Rajan">
+        <div class="trainer-overlay">
+          <div class="trainer-role">Powerlifting & Nutrition</div>
+          <div class="trainer-name">Rajan K.</div>
+          <div class="trainer-socials">
+            <a href="#">in</a><a href="#">ig</a><a href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=500&q=80"
+          alt="Trainer Sofia">
+        <div class="trainer-overlay">
+          <div class="trainer-role">Yoga & Flexibility</div>
+          <div class="trainer-name">Sofia A.</div>
+          <div class="trainer-socials">
+            <a href="#">in</a><a href="#">ig</a><a href="#">tw</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="reveal">
+      <div class="section-tag">Success Stories</div>
+      <h2 class="section-h2">Real <span>Results</span></h2>
+      <p class="section-sub">Don't take our word for it — hear from members who changed their lives at Joeshh.</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I lost 22kg in 5 months with Marcus. The program was hard but the team kept me going every
+          single day. Joeshh changed my life completely.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Arjun Kumar</div>
+            <div class="testi-result">Lost 22kg · 5 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">From zero to deadlifting 120kg. The strength program here is elite level — nothing like
+          the other gyms I've been to. Worth every rupee.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-name">Sneha Rao</div>
+            <div class="testi-result">Gained 8kg muscle · 6 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Priya's cardio classes are absolutely brutal and I love every minute. The community here
+          is unlike anything else. I've made friends for life.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">DM</div>
+          <div>
+            <div class="testi-name">Deepak M.</div>
+            <div class="testi-result">Marathon runner · 8 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="reveal">
+      <div class="section-tag">Our Space</div>
+      <h2 class="section-h2">The <span>Joeshh</span> Experience</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Gym main floor">
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80" alt="Weight room">
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80" alt="Training session">
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Cardio zone">
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=600&q=80" alt="Group class">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-h2">Start Your <span>Journey</span></h2>
+      <p class="section-sub">Book a free trial session or reach out with any questions. We'll get back to you within 24
+        hours.</p>
+      <div class="contact-info">
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">42 Fitness Boulevard, Coimbatore<br>Tamil Nadu, India 641001</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">hello@joeshh.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Open 24/7 — All days</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <span>📍 42 Fitness Boulevard, Coimbatore</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag" style="margin-bottom: 2rem;">Send a Message</div>
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="firstName" placeholder="Joe" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="lastName" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="joe@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select name="interestedIn">
+            <option>Personal Training</option>
+            <option>Weight Loss Program</option>
+            <option>Strength Training</option>
+            <option>Group Classes</option>
+            <option>Membership Plans</option>
+            <option>Free Trial Session</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="Tell us about your fitness goals..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+        <div class="success-msg" id="successMsg">✔ Message sent! We'll be in touch within 24 hours.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">JOE<span>SHH</span></div>
+        <p class="footer-desc">Coimbatore's premier fitness destination, helping over 1,200 members transform their
+          bodies and their lives since 2009.</p>
+        <div class="footer-socials">
+          <button class="social-btn">ig</button>
+          <button class="social-btn">fb</button>
+          <button class="social-btn">yt</button>
+          <button class="social-btn">tw</button>
+          <button class="social-btn">in</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Personal Training</a></li>
+          <li><a href="#">Weight Loss</a></li>
+          <li><a href="#">Strength Training</a></li>
+          <li><a href="#">Cardio Fitness</a></li>
+          <li><a href="#">Group Classes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">+91 98765 43210</a></li>
+          <li><a href="#">hello@joeshh.com</a></li>
+          <li><a href="#">42 Fitness Blvd, CBE</a></li>
+          <li><a href="#contact">Book a Trial</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Joeshh Fitness</span>. All rights reserved.</p>
+      <p>Privacy Policy · Terms of Service</p>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      
+      <div class="auth-error" id="authErrorMsg"></div>
+
+      <!-- Login Form -->
+      <form class="auth-form" id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="form-submit" style="margin-top: 1rem;">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form hidden" id="registerForm" onsubmit="handleRegisterSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="firstName" placeholder="Joe" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="lastName" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="joe@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Min. 8 chars, 1 number" required>
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select name="interestedIn">
+            <option>Personal Training</option>
+            <option>Weight Loss Program</option>
+            <option>Strength Training</option>
+            <option>Group Classes</option>
+            <option>Membership Plans</option>
+            <option>Free Trial Session</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit" style="margin-top: 1rem;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-overlay" id="profileModalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeProfileModal()">✕</button>
+      <h3 style="font-family: var(--font-display); font-size: 2.2rem; letter-spacing: 2px; margin-bottom: 2rem;">Edit Profile</h3>
+      
+      <div class="auth-error" id="profileErrorMsg"></div>
+      <div class="success-msg" id="profileSuccessMsg" style="margin-bottom: 1.5rem;">Profile updated successfully!</div>
+
+      <form class="auth-form" id="profileForm" onsubmit="handleProfileSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="firstName" placeholder="Joe" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="lastName" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select name="interestedIn">
+            <option>Personal Training</option>
+            <option>Weight Loss Program</option>
+            <option>Strength Training</option>
+            <option>Group Classes</option>
+            <option>Membership Plans</option>
+            <option>Free Trial Session</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit" style="margin-top: 1rem;">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ── CONFIG & API ──
+    const API_BASE = window.location.origin.includes('localhost:5000') || window.location.origin.includes('127.0.0.1:5000')
+      ? '/api'
+      : 'http://localhost:5000/api';
+
+    let currentUser = null;
+
+    // Initialize user session on load
+    window.addEventListener('DOMContentLoaded', () => {
+      checkUserSession();
+    });
+
+    async function checkUserSession() {
+      const token = localStorage.getItem('joeshh_token');
+      if (!token) {
+        updateAuthUI(null);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          currentUser = data.user;
+          updateAuthUI(currentUser);
+        } else {
+          // Token expired or invalid
+          localStorage.removeItem('joeshh_token');
+          updateAuthUI(null);
+        }
+      } catch (err) {
+        console.error('Session check failed:', err);
+        updateAuthUI(null);
+      }
+    }
+
+    function updateAuthUI(user) {
+      const authBtn = document.getElementById('authBtn');
+      const userMenu = document.getElementById('userMenu');
+      const userMenuBtn = document.getElementById('userMenuBtn');
+      const userDropdownEmail = document.getElementById('userDropdownEmail');
+      const joinNowBtn = document.getElementById('joinNowBtn');
+
+      const mobileAuthBtn = document.getElementById('mobileAuthBtn');
+      const mobileProfileBtn = document.getElementById('mobileProfileBtn');
+      const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+
+      if (user) {
+        currentUser = user;
+        // Desktop UI
+        authBtn.style.display = 'none';
+        userMenu.style.display = 'block';
+        userMenuBtn.textContent = user.firstName.toUpperCase();
+        userDropdownEmail.textContent = user.email;
+        joinNowBtn.style.display = 'none';
+
+        // Pre-fill contact form details
+        document.querySelector('#contactForm input[name="firstName"]').value = user.firstName;
+        document.querySelector('#contactForm input[name="lastName"]').value = user.lastName;
+        document.querySelector('#contactForm input[name="email"]').value = user.email;
+        if (user.phone) document.querySelector('#contactForm input[name="phone"]').value = user.phone;
+        if (user.interestedIn) document.querySelector('#contactForm select[name="interestedIn"]').value = user.interestedIn;
+
+        // Mobile UI
+        mobileAuthBtn.style.display = 'none';
+        mobileProfileBtn.style.display = 'block';
+        mobileLogoutBtn.style.display = 'block';
+        mobileProfileBtn.textContent = `PROFILE (${user.firstName.toUpperCase()})`;
+      } else {
+        currentUser = null;
+        // Desktop UI
+        authBtn.style.display = 'block';
+        userMenu.style.display = 'none';
+        joinNowBtn.style.display = 'block';
+
+        // Clear pre-fills if logout
+        document.querySelector('#contactForm input[name="firstName"]').value = '';
+        document.querySelector('#contactForm input[name="lastName"]').value = '';
+        document.querySelector('#contactForm input[name="email"]').value = '';
+        document.querySelector('#contactForm input[name="phone"]').value = '';
+
+        // Mobile UI
+        mobileAuthBtn.style.display = 'block';
+        mobileProfileBtn.style.display = 'none';
+        mobileLogoutBtn.style.display = 'none';
+      }
+    }
+
+    // ── MODAL CONTROLS ──
+    function openAuthModal() {
+      document.getElementById('authModalOverlay').classList.add('open');
+      switchAuthTab('login');
+      clearErrors();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModalOverlay').classList.remove('open');
+      document.getElementById('loginForm').reset();
+      document.getElementById('registerForm').reset();
+      clearErrors();
+    }
+
+    function openProfileModal(e) {
+      if (e) e.preventDefault();
+      closeUserDropdown();
+      
+      const form = document.getElementById('profileForm');
+      if (currentUser) {
+        form.querySelector('input[name="firstName"]').value = currentUser.firstName;
+        form.querySelector('input[name="lastName"]').value = currentUser.lastName;
+        form.querySelector('input[name="phone"]').value = currentUser.phone || '';
+        form.querySelector('select[name="interestedIn"]').value = currentUser.interestedIn || 'Personal Training';
+      }
+      
+      document.getElementById('profileModalOverlay').classList.add('open');
+      clearErrors();
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModalOverlay').classList.remove('open');
+      document.getElementById('profileSuccessMsg').classList.remove('show');
+      clearErrors();
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeAuthModal();
+        closeProfileModal();
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+
+      if (tab === 'login') {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+      } else {
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+      clearErrors();
+    }
+
+    function clearErrors() {
+      const authErr = document.getElementById('authErrorMsg');
+      authErr.classList.remove('show');
+      authErr.textContent = '';
+      
+      const profileErr = document.getElementById('profileErrorMsg');
+      profileErr.classList.remove('show');
+      profileErr.textContent = '';
+    }
+
+    // ── NAVBAR USER MENU ──
+    function toggleUserDropdown() {
+      const dropdown = document.getElementById('userDropdown');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function closeUserDropdown() {
+      document.getElementById('userDropdown').style.display = 'none';
+    }
+
+    // Close dropdown on click outside
+    window.addEventListener('click', (e) => {
+      const userMenu = document.getElementById('userMenu');
+      if (userMenu && !userMenu.contains(e.target)) {
+        closeUserDropdown();
+      }
+    });
+
+    // ── API HANDLERS ──
+
+    // Register Submit
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.form-submit');
+      const errMsg = document.getElementById('authErrorMsg');
+      
+      btn.textContent = 'Creating Account...';
+      btn.disabled = true;
+      errMsg.classList.remove('show');
+
+      const payload = {
+        firstName: form.querySelector('input[name="firstName"]').value,
+        lastName: form.querySelector('input[name="lastName"]').value,
+        email: form.querySelector('input[name="email"]').value,
+        phone: form.querySelector('input[name="phone"]').value || undefined,
+        password: form.querySelector('input[name="password"]').value,
+        interestedIn: form.querySelector('select[name="interestedIn"]').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          localStorage.setItem('joeshh_token', data.token);
+          updateAuthUI(data.user);
+          closeAuthModal();
+        } else {
+          throw new Error(data.message || (data.errors && data.errors[0]?.msg) || 'Registration failed.');
+        }
+      } catch (err) {
+        errMsg.textContent = err.message;
+        errMsg.classList.add('show');
+      } finally {
+        btn.textContent = 'Create Account';
+        btn.disabled = false;
+      }
+    }
+
+    // Login Submit
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.form-submit');
+      const errMsg = document.getElementById('authErrorMsg');
+      
+      btn.textContent = 'Logging In...';
+      btn.disabled = true;
+      errMsg.classList.remove('show');
+
+      const payload = {
+        email: form.querySelector('input[name="email"]').value,
+        password: form.querySelector('input[name="password"]').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          localStorage.setItem('joeshh_token', data.token);
+          updateAuthUI(data.user);
+          closeAuthModal();
+        } else {
+          throw new Error(data.message || (data.errors && data.errors[0]?.msg) || 'Login failed.');
+        }
+      } catch (err) {
+        errMsg.textContent = err.message;
+        errMsg.classList.add('show');
+      } finally {
+        btn.textContent = 'Login';
+        btn.disabled = false;
+      }
+    }
+
+    // Profile Submit
+    async function handleProfileSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.form-submit');
+      const errMsg = document.getElementById('profileErrorMsg');
+      const succMsg = document.getElementById('profileSuccessMsg');
+      const token = localStorage.getItem('joeshh_token');
+
+      btn.textContent = 'Saving...';
+      btn.disabled = true;
+      errMsg.classList.remove('show');
+      succMsg.classList.remove('show');
+
+      const payload = {
+        firstName: form.querySelector('input[name="firstName"]').value,
+        lastName: form.querySelector('input[name="lastName"]').value,
+        phone: form.querySelector('input[name="phone"]').value || undefined,
+        interestedIn: form.querySelector('select[name="interestedIn"]').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/update-profile`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          currentUser = data.user;
+          updateAuthUI(currentUser);
+          succMsg.classList.add('show');
+          setTimeout(() => {
+            succMsg.classList.remove('show');
+            closeProfileModal();
+          }, 1500);
+        } else {
+          throw new Error(data.message || 'Failed to update profile.');
+        }
+      } catch (err) {
+        errMsg.textContent = err.message;
+        errMsg.classList.add('show');
+      } finally {
+        btn.textContent = 'Save Changes';
+        btn.disabled = false;
+      }
+    }
+
+    // Logout Handler
+    async function handleLogout(e) {
+      if (e) e.preventDefault();
+      closeUserDropdown();
+
+      try {
+        await fetch(`${API_BASE}/auth/logout`, { method: 'POST' });
+      } catch (err) {
+        console.error('Logout request failed:', err);
+      }
+
+      localStorage.removeItem('joeshh_token');
+      updateAuthUI(null);
+    }
+
+    // ── NAV SCROLL ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── MOBILE MENU ──
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    // ── SMOOTH SCROLL ──
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // ── REVEAL ON SCROLL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── COUNT-UP ANIMATION ──
+    function animateCount(el) {
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.count > 100 ? '+' : el.dataset.count == 98 ? '%' : '+';
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current) + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 16);
+    }
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('[data-count]').forEach(animateCount);
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) statsObserver.observe(statsEl);
+
+    // Contact Form Submit (Updated for Backend)
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.form-submit');
+      const successMsg = document.getElementById('successMsg');
+      const token = localStorage.getItem('joeshh_token');
+      
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      
+      const payload = {
+        firstName: form.querySelector('input[name="firstName"]').value,
+        lastName: form.querySelector('input[name="lastName"]').value,
+        email: form.querySelector('input[name="email"]').value,
+        phone: form.querySelector('input[name="phone"]').value || undefined,
+        interestedIn: form.querySelector('select[name="interestedIn"]').value,
+        message: form.querySelector('textarea[name="message"]').value || undefined
+      };
+      
+      try {
+        const headers = {
+          'Content-Type': 'application/json'
+        };
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+        
+        const response = await fetch(`${API_BASE}/contact`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload)
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          successMsg.textContent = `✔ ${data.message || 'Message sent!'}`;
+          successMsg.classList.add('show');
+          successMsg.style.borderColor = 'var(--red)';
+          successMsg.style.color = 'var(--red)';
+          successMsg.style.background = 'rgba(224, 32, 32, 0.1)';
+          form.reset();
+          // If logged in, restore pre-fills
+          if (currentUser) {
+            updateAuthUI(currentUser);
+          }
+          setTimeout(() => successMsg.classList.remove('show'), 5000);
+        } else {
+          throw new Error(data.message || (data.errors && data.errors[0]?.msg) || 'Failed to submit form.');
+        }
+      } catch (error) {
+        successMsg.textContent = `❌ Error: ${error.message}`;
+        successMsg.classList.add('show');
+        successMsg.style.borderColor = '#ff4444';
+        successMsg.style.color = '#ff4444';
+        successMsg.style.background = 'rgba(255, 68, 68, 0.1)';
+      } finally {
+        btn.textContent = 'Send Message →';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+
+</html>
